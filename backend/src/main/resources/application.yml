@@ -1,0 +1,55 @@
+server:
+  port: 8080   # the Staff address
+
+spring:
+  application:
+    name: checkin-app
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false   # a missing yes/no counts as "no"
+  # PostgreSQL connection (docker-compose.yml sets these)
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://localhost:5432/checkin}"
+    username: "${DB_USER:checkin}"
+    password: "${DB_PASSWORD:checkin}"
+
+checkin:
+  admin-port: 8081   # the Admin address
+  # What people type in the browser for Admin. /admin.html on the Staff address sends them there.
+  admin-url: "${ADMIN_URL:http://localhost:8081}"
+
+  # First start only: the password of the first Admin account, "admin".
+  # Empty = a random one, printed once in the server log.
+  admin-first-password: "${ADMIN_FIRST_PASSWORD:}"
+  # Owner forgot the password: set this, restart, sign in as "admin", then remove it.
+  admin-reset-password: "${ADMIN_RESET_PASSWORD:}"
+
+  # Company rules. Same values as CONFIG in Code.gs.
+  company: បុរីមង្គលភ្នំពេញ
+  company-en: Borey Mongkul Phnom Penh
+  timezone: Asia/Phnom_Penh
+  work-start: "08:30"
+  work-end: "17:00"
+  late-after-minutes: 15
+  half-am-start: "13:00"
+  half-pm-end: "12:00"
+  office-lat: 11.532968
+  office-lng: 104.993419
+  max-distance-m: 200
+  annual-leave-days: 18
+  sick-leave-days: 7
+  off-max-per-day: 2
+
+  # Payroll. All four switches are off in the current app: absence, lateness, NSSF and tax are typed by hand.
+  pay:
+    khr-per-usd: 4000
+    deduct-absent: false
+    deduct-late: false
+    hours-per-day: 8
+    nssf: false
+    nssf-employee-rate: 0.02
+    nssf-min-khr: 600000
+    nssf-max-khr: 1500000
+    nssf-tax-deductible: false
+    salary-tax: false
+    dependent-khr: 150000

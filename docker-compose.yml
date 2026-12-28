@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: checkin
+      POSTGRES_USER: checkin
+      POSTGRES_PASSWORD: checkin        # fine on your own computer, never on a real server
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "checkin"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/checkin
+      # The next two lines give you the invented staff. Delete both to start empty (see README.md).
+      SPRING_PROFILES_ACTIVE: demo
+      ADMIN_FIRST_PASSWORD: sample1
+    ports:
+      - "127.0.0.1:8080:8080"           # Staff. Only this computer can open it
+      - "127.0.0.1:8081:8081"           # Admin
+
+volumes:
+  data:
