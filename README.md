@@ -124,3 +124,4 @@ To work without Java, set `VITE_BACKEND=sample` in `frontend/.env`. Set it back 
 | `backend/src/test` | 609 checks. 600 of them are payroll answers from Code.gs |
 # checkin-app
 # checkin-app
+# checkin-app
